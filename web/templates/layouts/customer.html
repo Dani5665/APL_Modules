@@ -29,6 +29,10 @@
           <a href="/" {{if eq .ActivePage "home"}}aria-current="page"{{end}}>Активация - модули</a>
           <a href="/modules" {{if eq .ActivePage "modules"}}aria-current="page"{{end}}>Списък - активни</a>
         </div>
+        <div class="side-nav-group" role="group" aria-labelledby="nav-group-feedback">
+          <span class="side-nav-title" id="nav-group-feedback">САЙТ</span>
+          <a href="/feedback" {{if eq .ActivePage "feedback"}}aria-current="page"{{end}}>Препоръки</a>
+        </div>
       </nav>
       {{if .User}}
       <div class="sidebar-user">

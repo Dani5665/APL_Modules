@@ -49,6 +49,7 @@ const (
 	PHSubmitterName    = "submitter_name"
 	PHSubmitterStores  = "submitter_stores"
 	PHComment          = "comment"
+	PHFeedback         = "feedback"
 )
 
 // commonPlaceholders are available in the three request templates.
@@ -92,6 +93,13 @@ var placeholdersByTemplate = map[string][]Placeholder{
 		{PHSubmitterEmail, "Имейл на подателя", "prodavach@example.com"},
 		{PHSubmitterStores, "Обекти на подателя", "Магазин София"},
 		{PHComment, "Коментар", "Спешно, моля."},
+		{PHRequestDate, "Дата на подаване", "17.09.2026"},
+	},
+	TemplateFeedback: {
+		{PHSubmitterName, "Име на подателя", "Иван Петров"},
+		{PHSubmitterEmail, "Имейл на подателя", "prodavach@example.com"},
+		{PHSubmitterStores, "Обекти на подателя", "Магазин София"},
+		{PHFeedback, "Текст на препоръката", "Би било удобно да има бутон за експорт на списъка."},
 		{PHRequestDate, "Дата на подаване", "17.09.2026"},
 	},
 	TemplateScheduledExport: {

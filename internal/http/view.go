@@ -89,6 +89,7 @@ var flashMessages = map[string]string{
 	"export_queued":       "Справката е генерирана и поставена в опашката за изпращане.",
 	"email_retried":       "Имейлът е върнат в опашката.",
 	"email_deleted":       "Имейлът е изтрит от опашката.",
+	"feedback_sent":       "Благодарим! Препоръката е изпратена.",
 }
 
 // flashErrors maps error keys to their Bulgarian text.
@@ -99,6 +100,7 @@ var flashErrors = map[string]string{
 	"not_found":       "Записът не е намерен.",
 	"name_required":   "Въведете име (най-много 100 знака).",
 	"already_decided": "Запитването вече е обработено.",
+	"feedback_failed": "Препоръката не може да бъде изпратена в момента. Опитайте отново по-късно.",
 }
 
 // flashFrom reads the flash keys from the query string.

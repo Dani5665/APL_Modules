@@ -33,6 +33,7 @@ const (
 	RequestDenied    = "request.denied"
 
 	ProfileRequestSubmitted = "profile_request.submitted"
+	FeedbackSubmitted       = "feedback.submitted"
 
 	ActivationCreated  = "activation.created"
 	ActivationUpdated  = "activation.updated"

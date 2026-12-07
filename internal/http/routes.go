@@ -38,6 +38,8 @@ func (a *App) routeCustomer(mux *http.ServeMux) {
 	mux.HandleFunc("POST /info/{code}/profile-request", a.requireUser(a.handleProfileRequest))
 	mux.HandleFunc("GET /modules", a.requireUser(a.handleModules))
 	mux.HandleFunc("GET /modules/list", a.requireUser(a.handleModulesList))
+	mux.HandleFunc("GET /feedback", a.requireUser(a.handleFeedbackForm))
+	mux.HandleFunc("POST /feedback", a.requireUser(a.handleFeedbackSubmit))
 
 	// Anything else under the customer part renders the Bulgarian 404 page.
 	mux.HandleFunc("/", a.notFoundOrAdmin)

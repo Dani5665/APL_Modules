@@ -82,6 +82,32 @@ func (a *App) queueProfileRequest(ctx context.Context, id int64, n store.NewProf
 	a.Outbox.Notify()
 }
 
+// queueFeedback queues a user's suggestion to the recipients assigned to the
+// feedback template. It reports whether the message was queued, so the user is
+// not told it was sent when nobody would receive it.
+func (a *App) queueFeedback(ctx context.Context, u *store.User, stores, text string) bool {
+	recipients, cc, err := a.templateDelivery(ctx, email.TemplateFeedback, u.Email)
+	if err != nil {
+		a.Log.Error("feedback recipients could not be read", "error", err)
+		return false
+	}
+	if len(recipients) == 0 {
+		a.Log.Warn("no recipients are assigned to the feedback template; the email was not queued")
+		return false
+	}
+	name := u.Name
+	if name == "" {
+		name = u.Email
+	}
+	if _, err := a.Composer.Queue(ctx, nil, email.TemplateFeedback, recipients, cc,
+		a.Composer.FeedbackValues(name, u.Email, stores, text), nil); err != nil {
+		a.Log.Error("feedback email could not be queued", "error", err)
+		return false
+	}
+	a.Outbox.Notify()
+	return true
+}
+
 // templateRecipients returns the addresses assigned to an email template.
 func (a *App) templateRecipients(ctx context.Context, key string) ([]string, error) {
 	return a.DB.TemplateRecipients(ctx, key)

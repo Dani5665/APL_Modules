@@ -15,6 +15,7 @@ const (
 	TemplateRequestDenied   = "request_denied"
 	TemplateScheduledExport = "scheduled_export"
 	TemplateProfileRequest  = "profile_request_created"
+	TemplateFeedback        = "feedback_submitted"
 )
 
 // TemplateDef is a template's identity and its shipped default content.
@@ -128,6 +129,21 @@ var Defaults = []TemplateDef{
   <tr><td><strong>Обекти на подателя:</strong></td><td>{{submitter_stores}}</td></tr>
   <tr><td><strong>Коментар:</strong></td><td>{{comment}}</td></tr>
 </table>`,
+	},
+	{
+		Key:              TemplateFeedback,
+		Label:            "Препоръка за подобрение на сайта",
+		Description:      "Изпраща се при препоръка, подадена от потребител в секция „Препоръки“.",
+		AssignRecipients: true,
+		DefaultSubject:   "Препоръка за подобрение на сайта - {{submitter_name}}",
+		DefaultBodyHTML: `<p>Получена е нова препоръка за подобрение на сайта.</p>
+<table>
+  <tr><td><strong>Дата на подаване:</strong></td><td>{{request_date}}</td></tr>
+  <tr><td><strong>От:</strong></td><td>{{submitter_name}} ({{submitter_email}})</td></tr>
+  <tr><td><strong>Обекти на подателя:</strong></td><td>{{submitter_stores}}</td></tr>
+</table>
+<p><strong>Препоръка:</strong></p>
+<p>{{feedback}}</p>`,
 	},
 }
 

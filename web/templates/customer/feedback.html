@@ -1,0 +1,33 @@
+{{define "content"}}
+<div class="page-head">
+  <div>
+    <h1>Препоръки</h1>
+  </div>
+</div>
+
+<div class="card">
+  <p>
+    Това е секция, в която можете да предложите подобрения, които биха улеснили
+    или подобрили сайта, за да бъде по-удобен за работа. Опишете какво бихте
+    променили или добавили и ние ще го разгледаме.
+  </p>
+
+  {{if .Errors}}
+  <div class="alert alert-error" role="alert">
+    <ul>{{range .Errors}}<li>{{.}}</li>{{end}}</ul>
+  </div>
+  {{end}}
+
+  <form method="post" action="/feedback">
+    <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+    <div class="field">
+      <label for="feedback-text">Вашата препоръка</label>
+      <textarea id="feedback-text" name="feedback" rows="8" maxlength="{{.Max}}" required>{{.Text}}</textarea>
+      <span class="hint">До {{.Max}} символа.</span>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Изпрати</button>
+    </div>
+  </form>
+</div>
+{{end}}

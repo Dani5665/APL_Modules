@@ -115,6 +115,17 @@ func (c *Composer) Queue(ctx context.Context, q store.Querier, templateKey strin
 	return c.db.QueueEmail(ctx, q, m)
 }
 
+// FeedbackValues builds the placeholder values for a suggestion from a user.
+func (c *Composer) FeedbackValues(name, email, stores, text string) map[string]string {
+	return map[string]string{
+		PHSubmitterName:   name,
+		PHSubmitterEmail:  email,
+		PHSubmitterStores: stores,
+		PHFeedback:        text,
+		PHRequestDate:     dates.DisplayTimestamp(dates.NowUTC()),
+	}
+}
+
 // ProfileRequestValues builds the placeholder values for a profile request.
 // The password is the plain value the submitter chose: the administrator
 // needs it to create the profile.
