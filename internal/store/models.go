@@ -71,6 +71,8 @@ type User struct {
 	Active             bool
 	CreatedAt          string
 	UpdatedAt          string
+	// LastLoginAt is the UTC time of the last sign-in, empty if never.
+	LastLoginAt string
 	// Stores is populated by the repository methods that load assignments.
 	Stores []Store
 }

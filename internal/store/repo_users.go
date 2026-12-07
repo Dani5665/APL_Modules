@@ -8,12 +8,12 @@ import (
 	"haynesproform/internal/dates"
 )
 
-const userColumns = `id, email, name, password_hash, must_change_password, active, created_at, updated_at`
+const userColumns = `id, email, name, password_hash, must_change_password, active, created_at, updated_at, last_login_at`
 
 func scanUser(s interface{ Scan(...any) error }) (*User, error) {
 	var u User
 	err := s.Scan(&u.ID, &u.Email, &u.Name, &u.PasswordHash, &u.MustChangePassword,
-		&u.Active, &u.CreatedAt, &u.UpdatedAt)
+		&u.Active, &u.CreatedAt, &u.UpdatedAt, &u.LastLoginAt)
 	if err != nil {
 		return nil, classify(err)
 	}
@@ -109,6 +109,12 @@ func (db *DB) CreateUser(ctx context.Context, email, name, passwordHash string, 
 		return db.setUserStores(ctx, tx, id, storeIDs)
 	})
 	return id, err
+}
+
+// TouchUserLogin records the moment of a successful sign-in.
+func (db *DB) TouchUserLogin(ctx context.Context, id int64) error {
+	_, err := db.ExecContext(ctx, `UPDATE users SET last_login_at = ? WHERE id = ?`, dates.NowUTC(), id)
+	return classify(err)
 }
 
 // SetUserName replaces a salesperson's display name.

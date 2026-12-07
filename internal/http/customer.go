@@ -95,6 +95,9 @@ func (a *App) handleUserLogin(w http.ResponseWriter, r *http.Request) {
 		a.serverError(w, r, err)
 		return
 	}
+	if err := a.DB.TouchUserLogin(ctx, user.ID); err != nil {
+		a.Log.Error("last login could not be recorded", "error", err)
+	}
 	a.Audit.Record(ctx, audit.UserActor(user.ID, user.Email), audit.LoginSuccess, user.Email, ip, nil)
 
 	a.warmClientCache(user)

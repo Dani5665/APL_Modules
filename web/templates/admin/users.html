@@ -45,6 +45,7 @@
           <th scope="col">Магазини</th>
           <th scope="col">Състояние</th>
           <th scope="col">Създаден</th>
+          <th scope="col">Последен вход</th>
           <th scope="col"></th>
         </tr>
       </thead>
@@ -61,6 +62,7 @@
             {{else}}<span class="badge badge-revoked">Деактивиран</span>{{end}}
           </td>
           <td class="nowrap small">{{datetime .CreatedAt}}</td>
+          <td class="nowrap small">{{if .LastLoginAt}}{{datetime .LastLoginAt}}{{else}}<span class="muted">—</span>{{end}}</td>
           <td class="nowrap">
             <a class="btn btn-small" href="/admin/users/{{.ID}}">Редакция</a>
             <form method="post" action="/admin/users/{{.ID}}/active" class="inline-form">
