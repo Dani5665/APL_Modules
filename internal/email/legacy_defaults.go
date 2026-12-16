@@ -103,4 +103,22 @@ var previousDefaults = map[string][]previousDefault{
 <p>Поздрави,<br>{{decided_by}}</p>`,
 		},
 	},
+	TemplateProfileRequest: {
+		{
+			Subject: "Заявка за профил в NEXT - {{client_name}}",
+			Body: `<p>Подадена е заявка за създаване на профил в NEXT.</p>
+<table>
+  <tr><td><strong>Дата на подаване:</strong></td><td>{{request_date}}</td></tr>
+  <tr><td><strong>Клиентски номер:</strong></td><td>{{client_code}}</td></tr>
+  <tr><td><strong>Име на клиента:</strong></td><td>{{client_name}}</td></tr>
+  <tr><td><strong>Обслужващ обект:</strong></td><td>{{store_name}}</td></tr>
+  <tr><td><strong>Потребителско име:</strong></td><td>{{username}}</td></tr>
+  <tr><td><strong>Парола:</strong></td><td>{{password}}</td></tr>
+  <tr><td><strong>Транспорт:</strong></td><td>{{transport}}</td></tr>
+  <tr><td><strong>Изпратил заявката:</strong></td><td>{{submitter_name}} ({{submitter_email}})</td></tr>
+  <tr><td><strong>Обекти на подателя:</strong></td><td>{{submitter_stores}}</td></tr>
+  <tr><td><strong>Коментар:</strong></td><td>{{comment}}</td></tr>
+</table>`,
+		},
+	},
 }

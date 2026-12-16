@@ -286,7 +286,7 @@ func TestActivationPageWarnsAboutOtherStores(t *testing.T) {
 	rec := s.get("/")
 	assertStatus(t, rec, http.StatusOK)
 	assertContains(t, rec, "Виждате клиентите на следните обекти:",
-		"Ако не намирате клиента, който търсите може да е, защото има различен обслужващ обект от тези които вие виждате")
+		"Ако не намирате клиента, който търсите може да е, защото има различен WEB-Достъп от тези които вие виждате")
 }
 
 func TestSidebarShowsTheUsersNameAboveTheEmail(t *testing.T) {

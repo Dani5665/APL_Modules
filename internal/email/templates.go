@@ -121,7 +121,7 @@ var Defaults = []TemplateDef{
   <tr><td><strong>Дата на подаване:</strong></td><td>{{request_date}}</td></tr>
   <tr><td><strong>Клиентски номер:</strong></td><td>{{client_code}}</td></tr>
   <tr><td><strong>Име на клиента:</strong></td><td>{{client_name}}</td></tr>
-  <tr><td><strong>Обслужващ обект:</strong></td><td>{{store_name}}</td></tr>
+  <tr><td><strong>WEB-Достъп:</strong></td><td>{{store_name}}</td></tr>
   <tr><td><strong>Потребителско име:</strong></td><td>{{username}}</td></tr>
   <tr><td><strong>Парола:</strong></td><td>{{password}}</td></tr>
   <tr><td><strong>Транспорт:</strong></td><td>{{transport}}</td></tr>
