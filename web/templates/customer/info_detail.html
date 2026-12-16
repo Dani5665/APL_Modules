@@ -14,7 +14,7 @@
     <dd class="copy-row"><span class="mono">{{dash .Customer.Code}}</span>{{template "copy_btn" .Customer.Code}}</dd>
     <dt>Име на клиента</dt>
     <dd class="copy-row"><span>{{dash .Customer.Name}}</span>{{template "copy_btn" .Customer.Name}}</dd>
-    <dt>Обслужващ обект</dt>
+    <dt>WEB-Достъп</dt>
     <dd class="copy-row"><span>{{dash .Customer.Mandant}}</span>{{template "copy_btn" .Customer.Mandant}}</dd>
     <dt>Адрес</dt>
     <dd class="copy-row"><span>{{dash .Customer.Address}}</span>{{template "copy_btn" .Customer.Address}}</dd>
@@ -33,13 +33,16 @@
     Профилите не могат да бъдат заредени в момента. Опитайте отново по-късно.
   </div>
   {{else if .Profiles}}
+  {{if .ProfilesRestricted}}
+  <p class="hint">Паролата и последният вход се показват само за клиенти на вашите обекти.</p>
+  {{end}}
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th scope="col">Потребител</th>
           <th scope="col">Парола</th>
-          <th scope="col">Обслужващ обект</th>
+          <th scope="col">WEB-Достъп</th>
           <th scope="col">Последен вход</th>
           <th scope="col">Статус</th>
         </tr>
@@ -48,9 +51,17 @@
         {{range .Profiles}}
         <tr class="{{if .Active}}row-active{{else}}row-inactive{{end}}">
           <td class="nowrap">{{.Login}}</td>
+          {{if $.ProfilesRestricted}}
+          <td class="muted">Скрито</td>
+          {{else}}
           <td class="mono">{{dash .Password}}</td>
+          {{end}}
           <td>{{dash .Mandant}}</td>
+          {{if $.ProfilesRestricted}}
+          <td class="muted nowrap">Скрито</td>
+          {{else}}
           <td class="nowrap">{{dash .LastLogin}}</td>
+          {{end}}
           <td>
             {{if .Active}}<span class="badge badge-active">Активен</span>
             {{else}}<span class="badge badge-expired">Неактивен</span>{{end}}
@@ -121,7 +132,7 @@
     </div>
 
     <div class="field">
-      <label for="pf-store">Обслужващ обект</label>
+      <label for="pf-store">WEB-Достъп</label>
       <select id="pf-store" name="store" required
               hx-get="/info/transports" hx-trigger="change"
               hx-target="#pf-transport-field" hx-swap="innerHTML">
@@ -215,7 +226,7 @@
   {{end}}
 </select>
 {{else}}
-<select id="pf-transport" disabled><option>{{if .NoStore}}Изберете обслужващ обект{{else}}Няма налични опции{{end}}</option></select>
+<select id="pf-transport" disabled><option>{{if .NoStore}}Изберете WEB-Достъп{{else}}Няма налични опции{{end}}</option></select>
 {{if .TransportsUnavailable}}<p class="hint">Опциите за транспорт не могат да бъдат заредени в момента.</p>{{end}}
 {{end}}
 {{end}}

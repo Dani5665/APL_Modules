@@ -132,3 +132,27 @@ func TestDeniedBodyHasNoRequestNumberAndPreviousVersionsUpgrade(t *testing.T) {
 		}
 	}
 }
+
+// The profile request template now says "WEB-Достъп"; a stored copy of the
+// previous default is upgraded.
+func TestProfileRequestPreviousDefaultUpgrades(t *testing.T) {
+	d, _ := DefaultByKey(TemplateProfileRequest)
+	if !strings.Contains(d.DefaultBodyHTML, "<strong>WEB-Достъп:</strong>") || strings.Contains(d.DefaultBodyHTML, "Обслужващ обект") {
+		t.Error("the profile request body does not say WEB-Достъп")
+	}
+	ctx := context.Background()
+	db := openTestDB(t)
+	if err := SeedTemplates(ctx, db); err != nil {
+		t.Fatalf("SeedTemplates: %v", err)
+	}
+	old := previousDefaults[TemplateProfileRequest][0]
+	if err := db.SaveEmailTemplate(ctx, TemplateProfileRequest, old.Subject, old.Body, "2026-01-01T00:00:00Z"); err != nil {
+		t.Fatalf("store old: %v", err)
+	}
+	if err := SeedTemplates(ctx, db); err != nil {
+		t.Fatalf("SeedTemplates: %v", err)
+	}
+	if got, _ := db.EmailTemplateByKey(ctx, TemplateProfileRequest); got.BodyHTML != d.DefaultBodyHTML {
+		t.Error("the previous profile request default was not upgraded")
+	}
+}

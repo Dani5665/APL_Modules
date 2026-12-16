@@ -88,7 +88,7 @@ func TestProfileFormIsPrefilled(t *testing.T) {
 		`<option value="`+mock.MandantSofia+`" >`+mock.StoreSofia+`</option>`,
 		`hx-get="/info/transports"`,
 		// transports are only loaded once a store is picked
-		"Изберете обслужващ обект",
+		"Изберете WEB-Достъп",
 		// the sender
 		`value="Тестов Потребител" readonly`, "Магазин София",
 		`maxlength="150"`,
@@ -114,7 +114,7 @@ func TestTransportsLoadForThePickedStore(t *testing.T) {
 	for _, id := range []string{"", mock.MandantVarna} {
 		rec = s.get("/info/transports?store=" + id)
 		assertStatus(t, rec, http.StatusOK)
-		assertContains(t, rec, "Изберете обслужващ обект")
+		assertContains(t, rec, "Изберете WEB-Достъп")
 		assertNotContains(t, rec, "Куриер")
 	}
 }
@@ -231,8 +231,8 @@ func TestProfileRequestValidation(t *testing.T) {
 		{"short password", func(v url.Values) { v.Set("password", "abcd") }, "между 5 и 15"},
 		{"long password", func(v url.Values) { v.Set("password", strings.Repeat("a", 16)) }, "между 5 и 15"},
 		{"password with a symbol", func(v url.Values) { v.Set("password", "pass word") }, "между 5 и 15"},
-		{"no store", func(v url.Values) { v.Del("store") }, "Изберете обслужващ обект"},
-		{"a store the user does not have", func(v url.Values) { v.Set("store", mock.MandantVarna) }, "Изберете обслужващ обект"},
+		{"no store", func(v url.Values) { v.Del("store") }, "Изберете WEB-Достъп"},
+		{"a store the user does not have", func(v url.Values) { v.Set("store", mock.MandantVarna) }, "Изберете WEB-Достъп"},
 		{"unknown transport", func(v url.Values) { v.Set("transport", "Хеликоптер") }, "Изберете транспорт"},
 		{"long comment", func(v url.Values) { v.Set("comment", strings.Repeat("я", 151)) }, "150 символа"},
 	}

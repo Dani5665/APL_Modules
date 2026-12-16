@@ -193,7 +193,7 @@ func (a *App) handleProfileRequest(w http.ResponseWriter, r *http.Request) {
 		sub.Store = st.MandantID
 		form.Transports, form.TransportsUnavailable = a.transportsByMandant(ctx, st.MandantID)
 	} else {
-		errs = append(errs, "Изберете обслужващ обект.")
+		errs = append(errs, "Изберете WEB-Достъп.")
 	}
 
 	validName := validLatinAlnum(sub.Username, usernameMin, usernameMax)

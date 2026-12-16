@@ -85,7 +85,7 @@ var placeholdersByTemplate = map[string][]Placeholder{
 	TemplateProfileRequest: {
 		{PHClientCode, "Клиентски номер", "100000001"},
 		{PHClientName, "Име на клиент", "Автосервиз Балкан ЕООД"},
-		{PHProfileStore, "Обслужващ обект", "Магазин София"},
+		{PHProfileStore, "WEB-Достъп", "Магазин София"},
 		{PHProfileUsername, "Заявено потребителско име", "balkan2026"},
 		{PHProfilePassword, "Заявена парола", "Parola123"},
 		{PHProfileTransport, "Транспорт", "Куриер Спиди"},

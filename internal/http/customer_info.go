@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"haynesproform/internal/external"
+	"haynesproform/internal/store"
 )
 
 // infoPageSize is how many customers each load of the information list adds;
@@ -120,6 +121,9 @@ type infoDetailView struct {
 	// ProfilesUnavailable is set when the profiles could not be read, so the
 	// customer's own information still shows.
 	ProfilesUnavailable bool
+	// ProfilesRestricted is set when the customer's serving store is not one of
+	// the user's stores: the profiles' passwords and last logins are withheld.
+	ProfilesRestricted bool
 	// Form drives the "Заявка за профил в NEXT" popup.
 	Form profileFormView
 }
@@ -140,6 +144,7 @@ func (a *App) handleInfoDetail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	v := infoDetailView{view: a.newView(r, customer.Name, "info"), Customer: *customer}
+	v.ProfilesRestricted = !servesCustomer(userFrom(ctx), customer.Mandant)
 
 	profiles, err := a.Directory.ListProfiles(ctx, customer.Code)
 	if err != nil {
@@ -148,7 +153,13 @@ func (a *App) handleInfoDetail(w http.ResponseWriter, r *http.Request) {
 		v.ProfilesUnavailable = true
 	}
 	for _, p := range profiles {
-		row := profileRow{Login: p.Login, Password: p.Password, Mandant: p.Mandant, Active: p.Active}
+		row := profileRow{Login: p.Login, Mandant: p.Mandant, Active: p.Active}
+		if v.ProfilesRestricted {
+			// Withheld here, not only in the template, so they never reach the page.
+			v.Profiles = append(v.Profiles, row)
+			continue
+		}
+		row.Password = p.Password
 		// LAST_LOGIN is a wall-clock value without a zone; it is shown as is.
 		if !p.LastLogin.IsZero() {
 			row.LastLogin = p.LastLogin.Format("02.01.2006 15:04")
@@ -161,4 +172,20 @@ func (a *App) handleInfoDetail(w http.ResponseWriter, r *http.Request) {
 	if err := a.render.render(w, http.StatusOK, LayoutCustomer, "customer/info_detail", v); err != nil {
 		a.serverError(w, r, err)
 	}
+}
+
+// servesCustomer reports whether the customer's serving store is one of the
+// user's stores. V_EXT_CUSTOMERS_INFO carries only the store's name, so the
+// stores are matched by MANDANT_NAME, ignoring case and surrounding space.
+func servesCustomer(u *store.User, mandantName string) bool {
+	mandantName = strings.TrimSpace(mandantName)
+	if u == nil || mandantName == "" {
+		return false
+	}
+	for _, s := range u.Stores {
+		if strings.EqualFold(strings.TrimSpace(s.Name), mandantName) {
+			return true
+		}
+	}
+	return false
 }

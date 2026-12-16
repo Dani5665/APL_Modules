@@ -66,12 +66,37 @@ func TestInfoDetailShowsTheCustomerAndItsProfiles(t *testing.T) {
 	assertStatus(t, rec, http.StatusOK)
 
 	client := h.firstMockClient(mock.StoreSofia)
-	assertContains(t, rec, client.Code, client.Name, "Обслужващ обект", "Адрес", "Телефон",
+	assertContains(t, rec, client.Code, client.Name, "WEB-Достъп", "Адрес", "Телефон",
 		"Отговорно лице", "Последен вход", "Статус")
 	for _, u := range h.clientLogins(client.Code) {
 		assertContains(t, rec, u)
 	}
 	assertNotContains(t, rec, "Клиентът няма създаден профил в NEXT")
+}
+
+// The profiles' passwords and last logins are shown only for customers served
+// by one of the user's stores; for any other customer they are not sent at all.
+func TestInfoDetailHidesPasswordAndLastLoginOfOtherStoresCustomers(t *testing.T) {
+	h := newHarness(t)
+	email, _ := sofiaSetup(t, h)
+	s := h.loginUser(email)
+
+	const note = "Паролата и последният вход се показват само за клиенти на вашите обекти."
+
+	sofia := h.firstMockClient(mock.StoreSofia)
+	rec := s.get("/info/" + sofia.Code)
+	assertStatus(t, rec, http.StatusOK)
+	assertContains(t, rec, "Parola"+sofia.Code[len(sofia.Code)-4:]+"0", "02.09.2026 10:30")
+	assertNotContains(t, rec, note, "Скрито")
+
+	varna := h.firstMockClient(mock.StoreVarna)
+	rec = s.get("/info/" + varna.Code)
+	assertStatus(t, rec, http.StatusOK)
+	assertContains(t, rec, note, "Скрито", mock.StoreVarna)
+	for _, u := range h.clientLogins(varna.Code) {
+		assertContains(t, rec, u)
+	}
+	assertNotContains(t, rec, "Parola"+varna.Code[len(varna.Code)-4:], "02.09.2026")
 }
 
 func TestInfoDetailShowsDashesAndTheNoProfileMessage(t *testing.T) {
